@@ -26,7 +26,8 @@ author_profile: true
     <div class="pub-highlight-grid">
       {% for post in highlighted_publications %}
         {% assign conf = post.venue_short | default: post.abbreviation | default: post.venue %}
-        {% assign pub_year = post.pub_year | default: post.date | date: "%Y" %}
+        {% assign pub_year = post.date | date: "%Y" %}
+        {% assign pub_year = post.pub_year | default: pub_year %}
         {% assign blurb = post.blurb | default: post.short_citation | default: post.citation %}
 
         <article class="pub-highlight-card">
@@ -59,7 +60,8 @@ author_profile: true
 <div class="pub-list">
   {% for post in publications %}
     {% assign conf = post.venue_short | default: post.abbreviation | default: post.venue %}
-    {% assign pub_year = post.pub_year | default: post.date | date: "%Y" %}
+    {% assign pub_year = post.date | date: "%Y" %}
+    {% assign pub_year = post.pub_year | default: pub_year %}
     {% assign detail_line = post.short_citation | default: post.citation %}
     {% assign detail_line_highlight = detail_line
       | replace: 'D. Nichols*', '<span class="author-me">D. Nichols*</span>'
